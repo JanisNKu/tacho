@@ -19,8 +19,9 @@
 <style>
 :root{color-scheme:dark;--bg:#000;--num:#fff;--acc:#ff3b30;--dim:rgba(255,255,255,.55);--ff:"Barlow Condensed",sans-serif;--k:1}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--num);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
+html{background:var(--bg);height:100%}
+html.set{background:#141518;height:auto}
+body{height:100%;margin:0;background:var(--bg);color:var(--num);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,8 +29,10 @@ button{font-family:inherit}
 </head>
 <body>
 <style>
-#app{position:fixed;inset:0;display:flex;flex-direction:column;container-type:size;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.rot #app{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+.set body{height:auto;overflow:auto;background:#141518}
+.set #app{display:none}
+#app{position:relative;height:100%;height:100dvh;background:var(--bg);display:flex;flex-direction:column;container-type:size;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.rot #app{position:fixed;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
 .bar{display:flex;justify-content:space-between;align-items:center;color:var(--dim);transition:opacity .3s}
 .imm .bar{opacity:.2}
 .gps{display:flex;align-items:center;gap:8px;font-size:14px}
@@ -58,7 +61,7 @@ button{font-family:inherit}
 .row #extra{flex-direction:column;gap:10px}
 .row #extra div{align-items:flex-start}
 .notop .top,.noextra #extra,.nounit #unit{display:none}
-.warn{background:color-mix(in srgb,var(--bg) 80%,#ff3b30)}
+.warn #app{background:color-mix(in srgb,var(--bg) 80%,#ff3b30)}
 .warn #v{color:#ff3b30}
 .demo{margin:0;text-align:center;color:var(--dim);font-size:13px;max-width:44ch;align-self:center}
 </style>
@@ -84,10 +87,10 @@ button{font-family:inherit}
 </main>
 
 <style>
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;justify-content:center;align-items:flex-end;z-index:9;color-scheme:dark}
+.sheet{background:#141518;color-scheme:dark;min-height:100dvh}
 .sheet[hidden]{display:none}
-.panel{width:min(560px,100%);max-height:90%;overflow:auto;background:#141518;color:#f4f4f4;border-radius:22px 22px 0 0;padding:18px max(18px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom));-webkit-user-select:auto;user-select:auto}
-@media(min-width:700px) and (min-height:600px){.sheet{align-items:center}.panel{border-radius:22px}}
+.panel{width:min(560px,100%);margin:0 auto;color:#f4f4f4;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom,0px) + 110px) max(18px,env(safe-area-inset-left));-webkit-user-select:auto;user-select:auto}
+.end{margin-top:18px}.end button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
 .ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}
 .ph h2{font:600 22px/1.1 Inter,sans-serif;margin:0}
 .ph button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
@@ -110,7 +113,7 @@ button{font-family:inherit}
 .wr input{width:96px;height:44px;font:16px Inter,sans-serif;border-radius:10px;border:1px solid #3a3c42;background:#1d1f24;color:#fff;padding:0 12px}
 .rec{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .rec h3{margin:0}
-.rec b{font:600 34px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.rec b{font:600 34px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #3a3c42;background:#1d1f24;color:#f4f4f4;font-size:15px;cursor:pointer}
 .acts .danger{color:#ff6b61}
@@ -139,6 +142,7 @@ button{font-family:inherit}
     <div class="grp rec"><div><h3>Dein Rekord</h3><p class="note">Höchster Topspeed aller echten Fahrten</p></div><b id="best">0</b></div>
     <div class="grp acts"><button id="newTrip" class="danger">Neue Fahrt starten</button><button id="defs">Standard wiederherstellen</button></div>
     <p class="note">Bitte nur im Stand einstellen.</p>
+    <div class="end"><button id="done2">Fertig</button></div>
   </div>
 </div>
 
@@ -185,6 +189,7 @@ function apply(){
   r.setProperty('--dim',light?'rgba(0,0,0,.55)':'rgba(255,255,255,.55)');
   r.setProperty('--ff',f[0]);r.setProperty('--k',f[1]);
   r.colorScheme=light?'light':'dark';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',BG[S.bg]||BG.black);
   const b=document.body.classList;
   b.toggle('notop',!S.showTop);b.toggle('noextra',!S.showExtra);b.toggle('nounit',!S.showUnit);b.toggle('mir',S.mirror);
   layout();wake();render();
@@ -207,10 +212,11 @@ function renderSheet(){
 function commit(){put('tacho.s',S);apply();renderSheet()}
 
 const sheet=$('sheet');
-const openS=()=>{renderSheet();sheet.hidden=false;$('done').focus()};
-const closeS=()=>{sheet.hidden=true;$('setB').focus()};
+const openS=()=>{renderSheet();sheet.hidden=false;document.documentElement.classList.add('set');scrollTo(0,0);$('done').focus({preventScroll:true})};
+const closeS=()=>{sheet.hidden=true;document.documentElement.classList.remove('set');scrollTo(0,0);layout();$('setB').focus({preventScroll:true})};
 $('setB').addEventListener('click',openS);
 $('done').addEventListener('click',closeS);
+$('done2').addEventListener('click',closeS);
 sheet.addEventListener('click',e=>{
   if(e.target===sheet)return closeS();
   const b=e.target.closest('[data-k]');
